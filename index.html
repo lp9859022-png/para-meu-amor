@@ -1,0 +1,90 @@
+[Reading 89 lines from start (total: 89 lines, 0 remaining)]
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b101d">
+<title>Para Milena ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bg-music" loop preload="metadata">
+<source src="musicas/Diga%20Sim%20Pra%20Mim%20--%20Desejo%20de%20Menina%20vol.4.mp3" type="audio/mpeg">
+</audio>
+<button class="music-control" id="music-toggle" type="button" aria-label="Tocar música">♡ Tocar nossa música</button>
+<div class="petal" style="--x:8%;--s:13px;--r:35deg;--d:13s;--delay:-2s"></div>
+<div class="petal" style="--x:23%;--s:17px;--r:70deg;--d:17s;--delay:-8s"></div>
+<div class="petal" style="--x:44%;--s:12px;--r:15deg;--d:15s;--delay:-4s"></div>
+<div class="petal" style="--x:67%;--s:16px;--r:55deg;--d:19s;--delay:-11s"></div>
+<div class="petal" style="--x:86%;--s:14px;--r:25deg;--d:14s;--delay:-6s"></div>
+<main class="wrap">
+<header class="hero">
+<div class="hero-inner">
+<div class="ornament">Uma página feita para você</div>
+<img class="opening-art" src="imagens/i%20love%20u.jpg" alt="Desenho romântico de um casal abraçado">
+<h1>Para <span>Milena</span></h1>
+<div class="hero-title">Uma carta de declaração melhor do que a sua</div>
+<p class="subtitle">Milena, eu sei que você quer se declarar pra mim, mas, né? Eu sou melhor do que você. Então vim por meio deste pedido novamente pra te relembrar quem te ama mais nessa relação. E sou eu, claramente.</p>
+<button class="btn" id="start">Leia sua declaração</button>
+</div>
+</header>
+<section class="intro reveal" id="carta">
+<div class="kicker">Tudo o que eu queria te dizer</div>
+<h2>Com carinho,<br>para você.</h2>
+<div class="note">
+<div class="note-top">Minha querida Milena,</div>
+<div class="letter-body">
+<p>Milena, desde o dia em que te conheci, você se tornou uma das coisas mais especiais da minha vida. Você mudou a maneira como eu enxergava muita coisa e trouxe uma felicidade que eu já nem lembrava como era sentir.</p>
+
+<p>Eu sofria muito e estava passando pela depressão. Então você chegou e, de um jeito que talvez nem perceba, mudou meus dias. Sua presença me ajudou a encontrar felicidade de novo. Hoje eu acordo feliz, olho para o telefone e, quando vejo uma mensagem sua, meu dia já fica melhor. Fico ansioso para conversar contigo, saber como você está e dividir mais um pedacinho do meu dia com você.</p>
+
+<p>Talvez eu ainda esteja aprendendo a lidar com a saudade e com a intensidade desse sentimento, mas uma coisa eu sei: eu te amo, Milena. O que sinto por você é verdadeiro e muito importante para mim.</p>
+
+<p>A única coisa que eu quero é te fazer feliz e continuar construindo uma vida ao seu lado. Não me importa quanto tempo demore; eu quero, um dia, viver contigo, cuidar de você, te proteger e te zelar. Quero construir nossa vida juntos e, no futuro, realizar também o sonho de termos nossos filhos.</p>
+
+<p>Eu quero você na minha vida. Você é a mulher da minha vida, e eu quero continuar te escolhendo todos os dias. Eu te amo, Milena, do fundo do meu coração.</p>
+</div>
+<div class="letter-signature">Com todo o meu amor.</div>
+</div>
+</section>
+<section class="reveal">
+<div class="cute-section">
+<div class="cute-copy">
+<div class="kicker">Uma das minhas partes favoritas</div>
+<h2>Fofa mesmo sem fazer nada.</h2>
+<p>Milena, mesmo que você não sinta que é fofa ou negue que é fofa, pra mim você é a pessoa mais linda e bonita nesse mundo, mais fofa, mais perfeita de tudo. Não importa o que você diga, pra mim sempre vai ser fofa e engraçada. E eu não me importo com sua aparência. É você que me ilumina nesse mundo. Mesmo se eu fosse cego, eu ia continuar te amando porque eu não me importo com isso e te acho fofa.</p>
+</div>
+<img class="cute-photo" src="imagens/foda.jpg" alt="Foto divertida e fofa da Milena">
+</div>
+</section>
+<section class="closing reveal">
+<div class="kicker">E nunca se esqueça</div>
+<div class="script">Eu amo você, Milena.</div>
+<img class="final-art" src="imagens/my%20milena.jpg" alt="Desenho do personagem segurando uma placa escrito I love my Milena">
+<div class="love-line">I love my Milena ♥</div>
+</section>
+</main>
+<footer>Feito com amor · Para Milena</footer>
+<script>
+document.getElementById('start').addEventListener('click',()=>document.getElementById('carta').scrollIntoView({behavior:'smooth'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const music=document.getElementById('bg-music');
+const musicButton=document.getElementById('music-toggle');
+music.volume=0.35;
+musicButton.addEventListener('click',async()=>{
+ if(music.paused){
+  try{await music.play();musicButton.textContent='♫ Pausar nossa música';musicButton.setAttribute('aria-label','Pausar música');}
+  catch(error){musicButton.textContent='Não foi possível tocar';}
+ }else{
+  music.pause();musicButton.textContent='♡ Tocar nossa música';musicButton.setAttribute('aria-label','Tocar música');
+ }
+});
+music.addEventListener('ended',()=>{musicButton.textContent='♡ Tocar nossa música';});
+</script>
+</body>
+</html>
